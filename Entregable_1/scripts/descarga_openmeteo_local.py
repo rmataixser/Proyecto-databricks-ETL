@@ -28,8 +28,8 @@ sys.path.append(RAIZ)
 
 from src.openmeteo_api import LimiteApiAlcanzado, descargar_periodo
 
-DESDE = date(2022, 1, 1)
-HASTA = date(2022, 12, 31)
+DESDE = date(2014, 12, 1)
+HASTA = date(2025, 12, 31)
 DESTINO = os.path.join(RAIZ, "muestras", "openmeteo")
 
 try:
