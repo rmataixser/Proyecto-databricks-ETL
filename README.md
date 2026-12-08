@@ -29,9 +29,9 @@ Las tres fuentes se cruzan por **fecha y hora local de Madrid** (columnas `fecha
 | **Open-Meteo** | Tiempo horario en Madrid (temperatura, lluvia, nieve, nubes, viento...) | API de histórico (`archive-api.open-meteo.com`), un JSON por mes | 133 JSON (diciembre de 2014 a diciembre de 2025) | 97 176 horas | CC BY 4.0 |
 | **Calidad del aire** | Mediciones horarias de contaminantes de las estaciones del Ayuntamiento | Descarga manual desde [datos.madrid.es](https://datos.madrid.es/dataset/201200-0-calidad-aire-horario) y subida al volumen | 120 CSV mensuales (2015-2024) + 1 CSV anual (`2025-aire.csv`), separador `;` | 603 820 filas (14 491 680 mediciones) | Condiciones de uso de datos.madrid.es (citar la fuente) |
 
-**Ojo con calidad del aire:** el fichero de 2025 es anual, trae BOM, comillas y saltos de línea de Windows, e incluye 38 194 filas provisionales de 2026 (se filtran en silver). Se sube tal cual, junto a los mensuales.
+**Calidad del aire:** el fichero de 2025 es anual, trae BOM, comillas y saltos de línea de Windows, e incluye 38 194 filas provisionales de 2026 (se filtran en silver). Se sube tal cual, junto a los mensuales.
 
-**Ojo con Open-Meteo:** desde Databricks Free Edition la API suele devolver error 429 (límite diario agotado por otros usuarios de la misma IP). Por eso hay un fallback: se descargan los JSON en local con `scripts/descarga_openmeteo_local.py`, se guardan en `Entregable_1/muestras/openmeteo/` y el notebook de extracción los usa si la API falla. Está explicado en `Entregable_1/docs/incidencia_openmeteo_429.md`.
+**Open-Meteo:** desde Databricks Free Edition la API suele devolver error 429 (límite diario agotado por otros usuarios de la misma IP). Por eso hay un fallback: se descargan los JSON en local con `scripts/descarga_openmeteo_local.py`, se guardan en `Entregable_1/muestras/openmeteo/` y el notebook de extracción los usa si la API falla. Está explicado en `Entregable_1/docs/incidencia_openmeteo_429.md`.
 
 ## Arquitectura
 
