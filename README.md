@@ -41,21 +41,24 @@ Seguimos la arquitectura medallion en Unity Catalog, catálogo `workspace`, esqu
 
 ```
 raw (volumen /Volumes/workspace/proyecto_etl/raw/)
- ├── bicimad/bicimad_kaggle/bicimad_trips.csv
- ├── calidad_aire/calidad_aire_2022_csv/*.csv
- └── openmeteo/openmeteo_2022-XX.json
+ ├── accidentes/formato_2015_2018/*.csv      (2015-2018, 4 CSV)
+ ├── accidentes/formato_2019_2025/*.csv      (2019-2025, 7 CSV)
+ ├── calidad_aire/csv/*.csv                  (2015-2025, 121 CSV)
+ └── openmeteo/openmeteo_AAAA-MM.json        (2014-12 a 2025-12, 133 JSON)
         │
         ▼
 bronze (datos tal cual llegan, todo texto, con _ingest_ts y _source_file)
- ├── bronze_bicimad
+ ├── bronze_accidentes_2015_2018
+ ├── bronze_accidentes_2019_2025
  ├── bronze_calidad_aire
  ├── bronze_openmeteo              (anidada: una fila por mes)
  └── bronze_openmeteo_aplanada     (una fila por hora, sin tipar)
         │
         ▼
-silver (limpias, tipadas, deduplicadas, con restricciones y comentarios)
- ├── silver_bicimad                 + silver_bicimad_cuarentena
+silver (limpias, tipadas, con restricciones y comentarios)
+ ├── silver_accidentes              + silver_accidentes_cuarentena
  ├── silver_calidad_aire            + silver_calidad_aire_cuarentena
+ ├── silver_calidad_aire_ciudad     (media de Madrid por hora, para los cruces)
  └── silver_openmeteo               (sin cuarentena: ninguna regla descarta filas)
 ```
 
