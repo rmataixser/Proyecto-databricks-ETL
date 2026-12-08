@@ -43,8 +43,8 @@ Seguimos la arquitectura medallion en Unity Catalog, catálogo `workspace`, esqu
 raw (volumen /Volumes/workspace/proyecto_etl/raw/)
  ├── accidentes/formato_2015_2018/*.csv      (2015-2018, 4 CSV)
  ├── accidentes/formato_2019_2025/*.csv      (2019-2025, 7 CSV)
- ├── calidad_aire/csv/*.csv                  (2015-2025, 121 CSV)
- └── openmeteo/openmeteo_AAAA-MM.json        (2014-12 a 2025-12, 133 JSON)
+ ├── calidad_aire/csv/*.csv                  (2015-2025, 120+ CSV)
+ └── openmeteo/openmeteo_AAAA-MM.json        (2014-12 a 2025-12, JSON)
         │
         ▼
 bronze (datos tal cual llegan, todo texto, con _ingest_ts y _source_file)
@@ -99,20 +99,8 @@ Las tres silver tienen restricciones Delta (`NOT NULL` y `CHECK`), con una prueb
 - **Primera hora del año:** al pasar Open-Meteo a hora de Madrid, el 01/01/2022 a las 00:00 se queda sin datos de tiempo (sería el 31/12/2021 en UTC, que no se descargó).
 - **Calidad del aire, hora de cada medición:** la columna `H01` es la media de 00:00 a 01:00, así que en silver se guarda como `hora = 0`, igual que en las otras fuentes.
 
-## Estado del trabajo
 
-| Fase | BiciMAD | Calidad del aire | Open-Meteo |
-|---|---|---|---|
-| Extracción a bronze | Hecho | Hecho | Hecho (anidada y aplanada) |
-| Perfilado | Hecho | Hecho | Hecho |
-| Silver + cuarentena | Hecho | Hecho | Hecho (no necesita cuarentena) |
-| Métricas de calidad | Pendiente | Pendiente | Pendiente |
 
 **Pendiente:**
-- Notebook `04_metricas_calidad`: tabla `calidad_metricas` con valores antes y después (completitud, validez, unicidad e integridad referencial), `assert` automáticos y gráfico. Falta decidir el cruce para la integridad referencial.
 - Añadir la celda de tipos (`dtypes`) a los perfilados `02a` y `02b`, que pide el enunciado ("tipos inferidos").
-- En `02c`, cambiar "pendiente de comprobar en silver" por "comprobado en 03a y 03b".
-- Renombrar `extraccion_raw_y_bronze` a un nombre numerado (por ejemplo, `01a_extraccion_openmeteo`).
-- Crear el `.gitignore` (que no se suban CSV, `venv`...).
-- Memoria en PDF (máximo 6 páginas) con el informe de calidad y el reparto de tareas.
 - Etiqueta `entrega-t1` en el commit final.
