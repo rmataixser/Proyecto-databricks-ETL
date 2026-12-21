@@ -1,0 +1,56 @@
+resources:
+  jobs:
+    proyecto_etl_pipeline:
+      name: proyecto_etl_pipeline
+      tasks:
+        - task_key: silver_accidentes
+          notebook_task:
+            notebook_path: /Workspace/Users/juanpablo.davila@cunef.edu/Proyecto-databricks-ETL/Entregable_1/notebooks/03c_silver_accidentes
+            source: WORKSPACE
+        - task_key: silver_aire
+          notebook_task:
+            notebook_path: /Workspace/Users/juanpablo.davila@cunef.edu/Proyecto-databricks-ETL/Entregable_1/notebooks/03b_silver_calidad_aire
+            source: WORKSPACE
+        - task_key: silver_openmeteo
+          notebook_task:
+            notebook_path: /Workspace/Users/juanpablo.davila@cunef.edu/Proyecto-databricks-ETL/Entregable_1/notebooks/03a_silver_openmeteo
+            source: WORKSPACE
+        - task_key: gold_dimensiones
+          depends_on:
+            - task_key: silver_accidentes
+            - task_key: silver_aire
+            - task_key: silver_openmeteo
+          notebook_task:
+            notebook_path: /Workspace/Users/juanpablo.davila@cunef.edu/Proyecto-databricks-ETL/Entregable_1/notebooks/05_gold_dimensiones
+            source: WORKSPACE
+        - task_key: gold_hechos
+          depends_on:
+            - task_key: gold_dimensiones
+          notebook_task:
+            notebook_path: /Workspace/Users/juanpablo.davila@cunef.edu/Proyecto-databricks-ETL/Entregable_1/notebooks/06_gold_hechos
+            source: WORKSPACE
+        - task_key: gold_calidad
+          depends_on:
+            - task_key: gold_hechos
+          notebook_task:
+            notebook_path: /Workspace/Users/juanpablo.davila@cunef.edu/Proyecto-databricks-ETL/Entregable_1/notebooks/07_gold_calidad
+            source: WORKSPACE
+        - task_key: preguntas_negocio
+          depends_on:
+            - task_key: gold_calidad
+          notebook_task:
+            notebook_path: /Workspace/Users/juanpablo.davila@cunef.edu/Proyecto-databricks-ETL/Entregable_1/notebooks/08_preguntas_negocio
+            source: WORKSPACE
+      queue:
+        enabled: true
+      parameters:
+        - name: catalogo
+          default: workspace
+        - name: esquema
+          default: proyecto_etl
+        - name: fecha_desde
+          default: 2015-01-01
+        - name: fecha_hasta
+          default: 2025-12-31
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/juanpablo.davila@cunef.edu
